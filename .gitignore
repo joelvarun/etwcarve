@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# harvested manifest cache and capture scratch, both machine specific
+_cache/
+_etl/
+*.etl
+profile.json
+carved.etl
+
+# local scratch from building this
+/_[a-z]*

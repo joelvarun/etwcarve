@@ -1,0 +1,720 @@
+{
+  "iterations": 60,
+  "reps": 3,
+  "strategies": [
+    "all-keywords",
+    "union",
+    "exact-any-only",
+    "union+all",
+    "exact"
+  ],
+  "scenarios": [
+    {
+      "name": "tcp-connection-lifecycle",
+      "question": "which TCP connections were established, refused and closed",
+      "provider": "Microsoft-Windows-TCPIP",
+      "target_ids": [
+        1017,
+        1033,
+        1034,
+        1038,
+        1043
+      ],
+      "target_descriptors": 11,
+      "provider_descriptors": 753,
+      "plans": {
+        "all-keywords": {
+          "level": 0,
+          "match_any": "0x0000000000000000",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 742,
+          "predicted_collateral_events": 61443.5,
+          "proven_optimal": false
+        },
+        "union": {
+          "level": 4,
+          "match_any": "0x0000001400000486",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 321,
+          "predicted_collateral_events": 13192.5,
+          "proven_optimal": false
+        },
+        "exact-any-only": {
+          "level": 4,
+          "match_any": "0x0000000000000004",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 76,
+          "predicted_collateral_events": 3033.0,
+          "proven_optimal": true
+        },
+        "union+all": {
+          "level": 4,
+          "match_any": "0x0000001400000486",
+          "match_all": "0x0000000000000404",
+          "collateral_descriptors": 75,
+          "predicted_collateral_events": 3032.5,
+          "proven_optimal": false
+        },
+        "exact": {
+          "level": 4,
+          "match_any": "0x0000001400000002",
+          "match_all": "0x0000000000000404",
+          "collateral_descriptors": 69,
+          "predicted_collateral_events": 1679.0,
+          "proven_optimal": true
+        }
+      },
+      "measured": {
+        "all-keywords": {
+          "targets": 637,
+          "collateral": 39429
+        },
+        "union": {
+          "targets": 639,
+          "collateral": 11934
+        },
+        "exact-any-only": {
+          "targets": 642,
+          "collateral": 2714
+        },
+        "union+all": {
+          "targets": 646,
+          "collateral": 2778
+        },
+        "exact": {
+          "targets": 645,
+          "collateral": 1493
+        }
+      }
+    },
+    {
+      "name": "file-write-provenance",
+      "question": "which files were created, renamed or deleted",
+      "provider": "Microsoft-Windows-Kernel-File",
+      "target_ids": [
+        12,
+        26,
+        27,
+        28,
+        30
+      ],
+      "target_descriptors": 10,
+      "provider_descriptors": 43,
+      "plans": {
+        "all-keywords": {
+          "level": 0,
+          "match_any": "0x0000000000000000",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 33,
+          "predicted_collateral_events": 48399.0,
+          "proven_optimal": false
+        },
+        "union": {
+          "level": 4,
+          "match_any": "0x0000000000001ca0",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 31,
+          "predicted_collateral_events": 48178.0,
+          "proven_optimal": false
+        },
+        "exact-any-only": {
+          "level": 4,
+          "match_any": "0x0000000000001c80",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 0,
+          "predicted_collateral_events": 0,
+          "proven_optimal": true
+        },
+        "union+all": {
+          "level": 4,
+          "match_any": "0x0000000000001ca0",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 31,
+          "predicted_collateral_events": 48178.0,
+          "proven_optimal": false
+        },
+        "exact": {
+          "level": 4,
+          "match_any": "0x0000000000001c80",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 0,
+          "predicted_collateral_events": 0,
+          "proven_optimal": true
+        }
+      },
+      "measured": {
+        "all-keywords": {
+          "targets": 4675,
+          "collateral": 32785
+        },
+        "union": {
+          "targets": 5288,
+          "collateral": 36023
+        },
+        "exact-any-only": {
+          "targets": 4616,
+          "collateral": 0
+        },
+        "union+all": {
+          "targets": 4664,
+          "collateral": 32793
+        },
+        "exact": {
+          "targets": 4661,
+          "collateral": 0
+        }
+      }
+    },
+    {
+      "name": "process-provenance",
+      "question": "which processes started and what images they loaded",
+      "provider": "Microsoft-Windows-Kernel-Process",
+      "target_ids": [
+        1,
+        2,
+        5
+      ],
+      "target_descriptors": 9,
+      "provider_descriptors": 43,
+      "plans": {
+        "all-keywords": {
+          "level": 0,
+          "match_any": "0x0000000000000000",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 34,
+          "predicted_collateral_events": 10250.0,
+          "proven_optimal": false
+        },
+        "union": {
+          "level": 4,
+          "match_any": "0x0000000000000050",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 5,
+          "predicted_collateral_events": 749.0,
+          "proven_optimal": false
+        },
+        "exact-any-only": {
+          "level": 4,
+          "match_any": "0x0000000000000050",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 5,
+          "predicted_collateral_events": 749.0,
+          "proven_optimal": true
+        },
+        "union+all": {
+          "level": 4,
+          "match_any": "0x0000000000000050",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 5,
+          "predicted_collateral_events": 749.0,
+          "proven_optimal": false
+        },
+        "exact": {
+          "level": 4,
+          "match_any": "0x0000000000000050",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 5,
+          "predicted_collateral_events": 749.0,
+          "proven_optimal": true
+        }
+      },
+      "measured": {
+        "all-keywords": {
+          "targets": 879,
+          "collateral": 8770
+        },
+        "union": {
+          "targets": 943,
+          "collateral": 776
+        },
+        "exact-any-only": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "union+all": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "exact": {
+          "targets": 879,
+          "collateral": 747
+        }
+      }
+    },
+    {
+      "name": "socket-connect",
+      "question": "which sockets called connect or accept",
+      "provider": "Microsoft-Windows-Winsock-AFD",
+      "target_ids": [
+        1017,
+        1018,
+        1026
+      ],
+      "target_descriptors": 3,
+      "provider_descriptors": 96,
+      "plans": {
+        "all-keywords": {
+          "level": 0,
+          "match_any": "0x0000000000000000",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 93,
+          "predicted_collateral_events": 5318.5,
+          "proven_optimal": false
+        },
+        "union": {
+          "level": 4,
+          "match_any": "0x0000000000000004",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 25,
+          "predicted_collateral_events": 4406.0,
+          "proven_optimal": false
+        },
+        "exact-any-only": {
+          "level": 4,
+          "match_any": "0x0000000000000004",
+          "match_all": "0x0000000000000000",
+          "collateral_descriptors": 25,
+          "predicted_collateral_events": 4406.0,
+          "proven_optimal": true
+        },
+        "union+all": {
+          "level": 4,
+          "match_any": "0x0000000000000004",
+          "match_all": "0x0000000000000004",
+          "collateral_descriptors": 25,
+          "predicted_collateral_events": 4406.0,
+          "proven_optimal": false
+        },
+        "exact": {
+          "level": 4,
+          "match_any": "0x8000000000000000",
+          "match_all": "0x0000000000000004",
+          "collateral_descriptors": 25,
+          "predicted_collateral_events": 4406.0,
+          "proven_optimal": true
+        }
+      },
+      "measured": {
+        "all-keywords": {
+          "targets": 308,
+          "collateral": 6183
+        },
+        "union": {
+          "targets": 319,
+          "collateral": 4504
+        },
+        "exact-any-only": {
+          "targets": 314,
+          "collateral": 4025
+        },
+        "union+all": {
+          "targets": 308,
+          "collateral": 4679
+        },
+        "exact": {
+          "targets": 310,
+          "collateral": 4309
+        }
+      }
+    }
+  ],
+  "session_totals": {
+    "all-keywords": {
+      "events": 92450,
+      "etl_bytes": 19136512
+    },
+    "union": {
+      "events": 61169,
+      "etl_bytes": 14680064
+    },
+    "exact-any-only": {
+      "events": 13724,
+      "etl_bytes": 12845056
+    },
+    "union+all": {
+      "events": 47549,
+      "etl_bytes": 14155776
+    },
+    "exact": {
+      "events": 12794,
+      "etl_bytes": 12845056
+    }
+  },
+  "runs": [
+    {
+      "rep": 0,
+      "strategy": "all-keywords",
+      "etl_bytes": 18087936,
+      "total_events": 85980,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 637,
+          "collateral": 33897
+        },
+        "file-write-provenance": {
+          "targets": 4736,
+          "collateral": 32785
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 8312
+        },
+        "socket-connect": {
+          "targets": 310,
+          "collateral": 5526
+        }
+      }
+    },
+    {
+      "rep": 0,
+      "strategy": "union",
+      "etl_bytes": 13631488,
+      "total_events": 54972,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 639,
+          "collateral": 10931
+        },
+        "file-write-provenance": {
+          "targets": 4710,
+          "collateral": 32490
+        },
+        "process-provenance": {
+          "targets": 911,
+          "collateral": 776
+        },
+        "socket-connect": {
+          "targets": 310,
+          "collateral": 4387
+        }
+      }
+    },
+    {
+      "rep": 0,
+      "strategy": "exact-any-only",
+      "etl_bytes": 12845056,
+      "total_events": 13724,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 642,
+          "collateral": 2410
+        },
+        "file-write-provenance": {
+          "targets": 4790,
+          "collateral": 0
+        },
+        "process-provenance": {
+          "targets": 881,
+          "collateral": 840
+        },
+        "socket-connect": {
+          "targets": 314,
+          "collateral": 4025
+        }
+      }
+    },
+    {
+      "rep": 0,
+      "strategy": "union+all",
+      "etl_bytes": 13893632,
+      "total_events": 45738,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 648,
+          "collateral": 2499
+        },
+        "file-write-provenance": {
+          "targets": 4588,
+          "collateral": 31562
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 753
+        },
+        "socket-connect": {
+          "targets": 308,
+          "collateral": 4679
+        }
+      }
+    },
+    {
+      "rep": 0,
+      "strategy": "exact",
+      "etl_bytes": 12845056,
+      "total_events": 12794,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 645,
+          "collateral": 1197
+        },
+        "file-write-provenance": {
+          "targets": 4960,
+          "collateral": 0
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "socket-connect": {
+          "targets": 313,
+          "collateral": 4511
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "strategy": "union",
+      "etl_bytes": 14680064,
+      "total_events": 63518,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 635,
+          "collateral": 13553
+        },
+        "file-write-provenance": {
+          "targets": 5288,
+          "collateral": 36023
+        },
+        "process-provenance": {
+          "targets": 943,
+          "collateral": 776
+        },
+        "socket-connect": {
+          "targets": 320,
+          "collateral": 6497
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "strategy": "exact-any-only",
+      "etl_bytes": 12845056,
+      "total_events": 13571,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 647,
+          "collateral": 2714
+        },
+        "file-write-provenance": {
+          "targets": 4598,
+          "collateral": 0
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "socket-connect": {
+          "targets": 316,
+          "collateral": 3852
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "strategy": "union+all",
+      "etl_bytes": 14417920,
+      "total_events": 47549,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 639,
+          "collateral": 2778
+        },
+        "file-write-provenance": {
+          "targets": 4664,
+          "collateral": 32793
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "socket-connect": {
+          "targets": 308,
+          "collateral": 4919
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "strategy": "exact",
+      "etl_bytes": 12845056,
+      "total_events": 12849,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 648,
+          "collateral": 1493
+        },
+        "file-write-provenance": {
+          "targets": 4639,
+          "collateral": 0
+        },
+        "process-provenance": {
+          "targets": 880,
+          "collateral": 768
+        },
+        "socket-connect": {
+          "targets": 310,
+          "collateral": 4309
+        }
+      }
+    },
+    {
+      "rep": 1,
+      "strategy": "all-keywords",
+      "etl_bytes": 19660800,
+      "total_events": 92450,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 635,
+          "collateral": 39429
+        },
+        "file-write-provenance": {
+          "targets": 4675,
+          "collateral": 32887
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 8770
+        },
+        "socket-connect": {
+          "targets": 308,
+          "collateral": 6183
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "strategy": "exact-any-only",
+      "etl_bytes": 12845056,
+      "total_events": 14490,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 640,
+          "collateral": 3010
+        },
+        "file-write-provenance": {
+          "targets": 4616,
+          "collateral": 0
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "socket-connect": {
+          "targets": 308,
+          "collateral": 4468
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "strategy": "union+all",
+      "etl_bytes": 14155776,
+      "total_events": 47665,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 646,
+          "collateral": 3098
+        },
+        "file-write-provenance": {
+          "targets": 4718,
+          "collateral": 33852
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "socket-connect": {
+          "targets": 308,
+          "collateral": 3595
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "strategy": "exact",
+      "etl_bytes": 13107200,
+      "total_events": 12726,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 638,
+          "collateral": 1803
+        },
+        "file-write-provenance": {
+          "targets": 4661,
+          "collateral": 0
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 747
+        },
+        "socket-connect": {
+          "targets": 306,
+          "collateral": 3872
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "strategy": "all-keywords",
+      "etl_bytes": 19136512,
+      "total_events": 92457,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 639,
+          "collateral": 39515
+        },
+        "file-write-provenance": {
+          "targets": 4589,
+          "collateral": 32459
+        },
+        "process-provenance": {
+          "targets": 879,
+          "collateral": 8784
+        },
+        "socket-connect": {
+          "targets": 308,
+          "collateral": 6478
+        }
+      }
+    },
+    {
+      "rep": 2,
+      "strategy": "union",
+      "etl_bytes": 14942208,
+      "total_events": 61169,
+      "lost": 0,
+      "scenarios": {
+        "tcp-connection-lifecycle": {
+          "targets": 644,
+          "collateral": 11934
+        },
+        "file-write-provenance": {
+          "targets": 5590,
+          "collateral": 36617
+        },
+        "process-provenance": {
+          "targets": 947,
+          "collateral": 828
+        },
+        "socket-connect": {
+          "targets": 319,
+          "collateral": 4504
+        }
+      }
+    }
+  ]
+}

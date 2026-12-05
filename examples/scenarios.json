@@ -1,0 +1,27 @@
+[
+  {
+    "name": "tcp-connection-lifecycle",
+    "question": "which TCP connections were established, refused and closed",
+    "provider": "Microsoft-Windows-TCPIP",
+    "select": {"ids": [1017, 1033, 1034, 1038, 1043]}
+  },
+  {
+    "name": "file-write-provenance",
+    "question": "which files were created, renamed or deleted",
+    "provider": "Microsoft-Windows-Kernel-File",
+    "select": {"tasks": ["Create", "CreateNewFile", "DeletePath",
+                         "RenamePath", "SetLinkPath"]}
+  },
+  {
+    "name": "process-provenance",
+    "question": "which processes started and what images they loaded",
+    "provider": "Microsoft-Windows-Kernel-Process",
+    "select": {"tasks": ["ProcessStart", "ProcessStop", "ImageLoad"]}
+  },
+  {
+    "name": "socket-connect",
+    "question": "which sockets called connect or accept",
+    "provider": "Microsoft-Windows-Winsock-AFD",
+    "select": {"tasks": ["AfdConnect", "AfdConnectWithAddress", "AfdAcceptEx"]}
+  }
+]
